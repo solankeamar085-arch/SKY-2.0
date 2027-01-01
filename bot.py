@@ -312,6 +312,11 @@ async def start_webhook_server():
 @bot.event
 async def on_ready():
     log.info("Logged in as %s", bot.user)
+    try:
+        synced = await bot.tree.sync()
+        log.info("Synced %s global slash commands.", len(synced))
+    except discord.HTTPException:
+        log.exception("Could not sync slash commands.")
     if not feed_poller.is_running():
         feed_poller.start()
 
@@ -319,8 +324,6 @@ async def on_ready():
 async def main():
     if not TOKEN:
         raise RuntimeError("DISCORD_TOKEN is missing from the hosting environment.")
-    if not CLIENT_ID:
-        raise RuntimeError("CLIENT_ID is missing from the hosting environment.")
     await load_storage()
     runner = await start_webhook_server()
     try:
