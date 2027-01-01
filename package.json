@@ -1,0 +1,18 @@
+{
+  "name": "sky-2-discord-notification-bot",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Modular Discord notification bot with RSS, YouTube feeds and signed webhooks",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js && node --check src/bot.js && node --check src/commands/notify.js && node --check src/services/notifier.js && node --check src/providers/rss.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "rss-parser": "^3.13.0"
+  }
+}
