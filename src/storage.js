@@ -28,6 +28,8 @@ function ensureGuild(guildId) {
   return state.guilds[guildId];
 }
 
+export function getAllGuilds() { return structuredClone(state.guilds); }
+
 export function getGuild(guildId) {
   return structuredClone(ensureGuild(guildId));
 }
