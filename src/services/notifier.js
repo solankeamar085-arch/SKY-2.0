@@ -1,14 +1,13 @@
 import { EmbedBuilder } from 'discord.js';
 import { config } from '../config.js';
-import { getGuild, updateGuild } from '../storage.js';
+import { getAllGuilds, getGuild, updateGuild } from '../storage.js';
 import { readFeed } from '../providers/rss.js';
 import { logger } from '../logger.js';
 
 const busy = new Set();
 
 export async function pollFeeds(client) {
-  const guildIds = Object.keys((await import('../storage.js')).getAllGuilds?.() || {});
-  for (const guildId of guildIds) await pollGuild(client, guildId);
+  for (const guildId of Object.keys(getAllGuilds())) await pollGuild(client, guildId);
 }
 
 export async function pollGuild(client, guildId) {
@@ -53,7 +52,6 @@ export async function pollGuild(client, guildId) {
 
 export function startPolling(client) {
   const run = async () => {
-    const { getAllGuilds } = await import('../storage.js');
     for (const guildId of Object.keys(getAllGuilds())) await pollGuild(client, guildId);
   };
   const timer = setInterval(() => run().catch((error) => logger.error('Polling cycle failed', error)), config.pollIntervalMs);
