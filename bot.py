@@ -8,6 +8,7 @@ import re
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Optional
 from urllib.parse import urlparse
 
 import discord
@@ -108,7 +109,7 @@ async def update_guild(guild_id: int, callback) -> dict:
         return json.loads(json.dumps(guild))
 
 
-def safe_embed(title: str, description: str, url: str | None = None) -> discord.Embed:
+def safe_embed(title: str, description: str, url: Optional[str] = None) -> discord.Embed:
     embed = discord.Embed(
         title=(title or "New update")[:256],
         description=(description or "A new item has been published.")[:4096],
