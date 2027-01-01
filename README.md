@@ -1,12 +1,12 @@
 # SKY 2.0
 
-A modular Discord notification bot for YouTube channel feeds, Twitch live alerts (optional API credentials), RSS/Atom feeds, and signed custom webhooks.
+A modular Discord notification bot for YouTube channel feeds, RSS/Atom feeds, and signed custom webhooks.
 
 ## Features
 - Slash-command setup and source management
 - RSS/Atom polling with duplicate protection
 - YouTube channel notifications using public YouTube RSS feeds
-- Optional Twitch live notifications through the official Helix API
+- Provider-based design ready for future official API integrations
 - Signed inbound webhooks (HMAC SHA-256)
 - Per-server JSON persistence, graceful shutdown, structured logs
 - Permission checks and safe-by-default Discord permissions
@@ -43,9 +43,6 @@ Set `WEBHOOK_SECRET` in the environment. Send a JSON POST request to `/webhook/:
 {"title":"Build complete","message":"Deployment succeeded","url":"https://example.com"}
 ```
 The guild must have a notification destination configured.
-
-## Twitch
-Set `TWITCH_CLIENT_ID` and `TWITCH_CLIENT_SECRET`. Twitch live checks are optional and can be enabled in a later configuration release; no scraping or account-login automation is used.
 
 ## Notes
 YouTube and other RSS-compatible feeds work through their published feed URLs. Instagram, TikTok, and X integrations require supported official APIs or provider webhooks; SKY does not scrape login-protected pages.
